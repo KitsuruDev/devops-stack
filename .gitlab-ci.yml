@@ -7,16 +7,15 @@ variables:
   FRONTEND_IMAGE: "$CI_REGISTRY_IMAGE/frontend"
   TAG: "$CI_COMMIT_SHORT_SHA"
 
-# шаблон для сборки через dind
 .dind-build:
   tags: [dind]
   image: docker:27-cli
   services:
     - name: docker:27-dind
-      alias: dockerd
+      alias: docker
       command: ["--tls=false", "--insecure-registry=gitlab.com"]
   variables:
-    DOCKER_HOST: "tcp://dockerd:2375"
+    DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"

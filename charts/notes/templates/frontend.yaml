@@ -9,6 +9,8 @@ spec:
   template:
     metadata: { labels: { app: frontend } }
     spec:
+      imagePullSecrets:
+        - name: gitlab-registry-creds
       containers:
         - name: frontend
           image: "{{ .Values.frontend.image }}:{{ .Values.frontend.tag }}"

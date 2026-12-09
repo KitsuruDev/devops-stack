@@ -2,7 +2,7 @@ namespace: notes
 
 backend:
   replicas: 2
-  image: notes-api
+  image: registry.gitlab.com/kitsurudev/notes-k8s/backend
   tag: "latest"
   port: 8000
   resources:
@@ -11,7 +11,7 @@ backend:
 
 frontend:
   replicas: 1
-  image: notes-web
+  image: registry.gitlab.com/kitsurudev/notes-k8s/frontend
   tag: "latest"
   port: 80
   resources:

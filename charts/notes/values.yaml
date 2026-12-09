@@ -3,7 +3,7 @@ namespace: notes
 backend:
   replicas: 2
   image: registry.gitlab.com/kitsurudev/notes-k8s/backend
-  tag: "ef0d008a"
+  tag: "d8720beb"
   port: 8000
   resources:
     requests: { cpu: 50m, memory: 64Mi }
@@ -12,7 +12,7 @@ backend:
 frontend:
   replicas: 1
   image: registry.gitlab.com/kitsurudev/notes-k8s/frontend
-  tag: "ef0d008a"
+  tag: "d8720beb"
   port: 80
   resources:
     requests: { cpu: 10m, memory: 32Mi }

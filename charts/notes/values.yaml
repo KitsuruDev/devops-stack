@@ -3,7 +3,7 @@ namespace: notes
 backend:
   replicas: 2
   image: registry.gitlab.com/kitsurudev/notes-k8s/backend
-  tag: "latest"
+  tag: "ef0d008a"
   port: 8000
   resources:
     requests: { cpu: 50m, memory: 64Mi }
@@ -12,7 +12,7 @@ backend:
 frontend:
   replicas: 1
   image: registry.gitlab.com/kitsurudev/notes-k8s/frontend
-  tag: "latest"
+  tag: "ef0d008a"
   port: 80
   resources:
     requests: { cpu: 10m, memory: 32Mi }
@@ -21,7 +21,7 @@ frontend:
 nginx:
   replicas: 1
   image: notes-nginx
-  tag: "latest"
+  tag: "ef0d008a"
   port: 8443
   nodePort: 30443
   resources:
@@ -30,7 +30,7 @@ nginx:
 
 db:
   image: postgres
-  tag: "16"
+  tag: "ef0d008a"
   user: notes
   password: notes-pass
   database: notes

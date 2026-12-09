@@ -21,7 +21,7 @@ frontend:
 nginx:
   replicas: 1
   image: notes-nginx
-  tag: "ef0d008a"
+  tag: "latest"
   port: 8443
   nodePort: 30443
   resources:
@@ -30,7 +30,7 @@ nginx:
 
 db:
   image: postgres
-  tag: "ef0d008a"
+  tag: "16"
   user: notes
   password: notes-pass
   database: notes

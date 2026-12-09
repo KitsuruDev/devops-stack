@@ -46,15 +46,16 @@ update-helm-tags:
   script:
     - |
       echo "Смена тегов в values.yaml на $TAG"
-      sed -i "s|tag: \".*\"|tag: \"$TAG\"|g" charts/notes/values.yaml
+      sed -i "/backend:/,/port:/ s|tag: \".*\"|tag: \"$TAG\"|" charts/notes/values.yaml
+      sed -i "/frontend:/,/port:/ s|tag: \".*\"|tag: \"$TAG\"|" charts/notes/values.yaml
       
       if git diff --quiet charts/notes/values.yaml; then
-        echo "Изменений нет, выход."
+        echo "Изменений нет, выходим."
         exit 0
       fi
       
       git add charts/notes/values.yaml
-      git commit -m "chore: update image tags to $TAG [skip ci]"
+      git commit -m "chore: update backend/frontend tags to $TAG [skip ci]"
       git remote set-url origin "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
       git push origin HEAD:$CI_COMMIT_REF_NAME
   rules:

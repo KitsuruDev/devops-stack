@@ -50,7 +50,7 @@ update-helm-tags:
       sed -i "s|tag: \".*\"|tag: \"$TAG\"|g" charts/notes/values.yaml
       
       if git diff --quiet charts/notes/values.yaml; then
-        echo "Изменений нет."
+        echo "Изменений нет, выход."
         exit 0
       fi
       

@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      containers:
+        - name: db
+          image: "{{ .Values.db.image }}:{{ .Values.db.tag }}"
+          ports: [ { containerPort: 5432 } ]
+          env:
+            - { name: POSTGRES_USER, valueFrom: { secretKeyRef: { name: notes-db, key: POSTGRES_USER } } }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: notes-db, key: POSTGRES_PASSWORD } } }
+            - { name: POSTGRES_DB, valueFrom: { secretKeyRef: { name: notes-db, key: POSTGRES_DB } } }
+          readinessProbe:
+            exec: { command: [ "sh", "-c", "pg_isready -U {{ .Values.db.user }} -d {{ .Values.db.database }}" ] }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources: {{- toYaml .Values.db.resources | nindent 12 }}
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/postgresql/data }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: db-data }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db, namespace: {{ .Values.namespace }} }
+spec:
+  selector: { app: db }
+  ports: [ { port: 5432, targetPort: 5432 } ]

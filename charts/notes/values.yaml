@@ -1,0 +1,40 @@
+namespace: notes
+
+backend:
+  replicas: 2
+  image: notes-api
+  tag: "latest"
+  port: 8000
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+frontend:
+  replicas: 1
+  image: notes-web
+  tag: "latest"
+  port: 80
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { cpu: 100m, memory: 128Mi }
+
+nginx:
+  replicas: 1
+  image: notes-nginx
+  tag: "latest"
+  port: 8443
+  nodePort: 30443
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { cpu: 100m, memory: 128Mi }
+
+db:
+  image: postgres
+  tag: "16"
+  user: notes
+  password: notes-pass
+  database: notes
+  storage: 2Gi
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }

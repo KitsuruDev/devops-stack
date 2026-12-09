@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notes-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://gitlab.com/KitsuruDev/notes-k8s.git'
+    targetRevision: master
+    path: charts/notes
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: notes
+  syncPolicy:
+    automated:
+      prune: true 
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

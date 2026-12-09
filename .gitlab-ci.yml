@@ -45,16 +45,18 @@ update-helm-tags:
     - git config --global user.email "ci@gitlab.com"
     - git config --global user.name "GitLab CI"
   script:
-    # смена тега в values.yaml на новый SHA
-    - sed -i "s|tag: \".*\"|tag: \"$TAG\"|g" charts/notes/values.yaml
-    
-    # проверка изменения
-    - git diff --quiet charts/notes/values.yaml && echo "No changes to commit" && exit 0
-    
-    - git add charts/notes/values.yaml
-    - git commit -m "chore: update image tags to $TAG [skip ci]"
-    
-    - git remote set-url origin "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
-    - git push origin HEAD:$CI_COMMIT_REF_NAME
+    - |
+      echo "Смена тегов в values.yaml на $TAG"
+      sed -i "s|tag: \".*\"|tag: \"$TAG\"|g" charts/notes/values.yaml
+      
+      if git diff --quiet charts/notes/values.yaml; then
+        echo "Изменений нет."
+        exit 0
+      fi
+      
+      git add charts/notes/values.yaml
+      git commit -m "chore: update image tags to $TAG [skip ci]"
+      git remote set-url origin "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
+      git push origin HEAD:$CI_COMMIT_REF_NAME
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

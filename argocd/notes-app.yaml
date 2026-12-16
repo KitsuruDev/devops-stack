@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://gitlab.com/KitsuruDev/notes-k8s.git'
+    repoURL: 'https://gitlab.com/[ВАШ_НИК]/[ВАШ_РЕПОЗИТОРИЙ_GITLAB].git'
     targetRevision: master
     path: charts/notes
   destination:

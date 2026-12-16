@@ -2,7 +2,7 @@ namespace: notes
 
 backend:
   replicas: 2
-  image: registry.gitlab.com/kitsurudev/notes-k8s/backend
+  image: registry.gitlab.com/[ВАШ_НИК]/[ВАШ_РЕПОЗИТОРИЙ_GITLAB]/backend
   tag: "d8720beb"
   port: 8000
   resources:
@@ -11,7 +11,7 @@ backend:
 
 frontend:
   replicas: 1
-  image: registry.gitlab.com/kitsurudev/notes-k8s/frontend
+  image: registry.gitlab.com/[ВАШ_НИК]/[ВАШ_РЕПОЗИТОРИЙ_GITLAB]/frontend
   tag: "d8720beb"
   port: 80
   resources:
